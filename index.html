@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Menys reserves poden generar més ingressos? Comparem reserves, nits i tarifes de dos hotels de Portugal durant 2016.">
+  <title>Menys reserves, més ingressos?</title>
+  <style>
+:root {
+  --ink: #202b30;
+  --secondary: #53636b;
+  --line: #dce3e5;
+  --urba: #E53935;
+  --vacacional: #00A651;
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  color: var(--ink);
+  background: #fff;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 7rem; }
+body { margin: 0; }
+
+a {
+  color: var(--urba);
+  text-underline-offset: .2em;
+  text-decoration-thickness: 1px;
+}
+a:hover { color: var(--vacacional); }
+a:focus-visible { outline: 2px solid var(--urba); outline-offset: 5px; }
+
+p { margin: 0 0 1.25rem; font-size: 1.0625rem; line-height: 1.85; }
+p:last-child { margin-bottom: 0; }
+strong { font-weight: 650; }
+cite { font-style: normal; }
+
+h1, h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+h1 {
+  margin: 0 0 2.5rem;
+  font-size: clamp(2.8rem, 6.7vw, 5rem);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+h1 em { font-weight: 400; color: var(--vacacional); }
+h2 {
+  margin: 0 0 1.8rem;
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: rgba(255,255,255,.97);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 1.15rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+.site-name {
+  font-size: .9375rem;
+  font-weight: 650;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.6rem; }
+nav a {
+  font-size: .875rem;
+  line-height: 1.6;
+  color: var(--secondary);
+  text-decoration: none;
+  padding-block: .2rem;
+  border-bottom: 2px solid transparent;
+}
+nav a[aria-current] { color: var(--ink); border-bottom-color: var(--vacacional); }
+
+.reading-column { width: min(100% - 3rem, 43rem); margin-inline: auto; }
+.intro { padding-block: clamp(4rem, 9vw, 8rem) 4.5rem; }
+.story-section { padding-block: 4.5rem; border-top: 1px solid var(--line); }
+.chart-figure { width: min(100% - 2rem, 68rem); margin: 3rem auto 2.5rem; }
+.after-chart p { font-size: 1.125rem; }
+#metode p { font-size: .9375rem; color: var(--secondary); }
+#conclusio { background: #f7faf9; }
+
+.site-footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var(--secondary); }
+.site-footer p { font-size: .875rem; line-height: 1.8; margin-bottom: .3rem; }
+.skip-link {
+  position: absolute;
+  top: .5rem;
+  left: 1rem;
+  z-index: 10;
+  padding: .8rem 1rem;
+  background: #fff;
+  transform: translateY(-180%);
+}
+.skip-link:focus { transform: none; }
+
+@media (min-width: 1000px) {
+  .intro .reading-column { width: min(100% - 3rem, 48rem); }
+}
+@media (max-width: 900px) {
+  .header-inner { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 640px) {
+  html { scroll-padding-top: 8rem; }
+  .header-inner { padding: .8rem 1.25rem; gap: .5rem; }
+  nav { max-width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 1.25rem; }
+  nav a { min-height: 2.25rem; display: flex; align-items: center; white-space: nowrap; flex-shrink: 0; }
+  .reading-column { width: calc(100% - 2.5rem); }
+  .intro, .story-section { padding-block: 3rem; }
+  h1 { margin-bottom: 1.75rem; }
+  .chart-figure { width: calc(100% - 1rem); margin-block: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+@media print {
+  .site-header, .skip-link { display: none; }
+  .intro, .story-section { padding-block: 2rem; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#presentacio">Anar al contingut</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-name" href="#presentacio">Reserves hoteleres</a>
+      <nav aria-label="Apartats de la història">
+        <a href="#dades">Les dades</a>
+        <a href="#reserves">Reserves</a>
+        <a href="#durada">Durada</a>
+        <a href="#tarifes">Tarifes</a>
+        <a href="#ingressos">Ingressos</a>
+        <a href="#conclusio">Conclusió</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" id="presentacio" aria-labelledby="story-title">
+      <div class="reading-column">
+        <h1 id="story-title">Menys reserves,<br><em>més ingressos?</em></h1>
+        <p>El nombre de reserves és una primera manera d'avaluar l'activitat d'un hotel. Però cada reserva pot tenir una durada i una tarifa diferents. Què passa quan, en lloc de comptar reserves, ens fixem en els ingressos que representen?</p>
+        <p>Compararem un hotel urbà i un hotel vacacional al llarg de 2016 per veure com es relacionen les reserves, les nits i les tarifes, i en quins moments de l'any canvia la comparació entre els dos hotels.</p>
+      </div>
+    </section>
+
+    <section class="story-section" id="dades" aria-labelledby="dades-title">
+      <div class="reading-column">
+        <h2 id="dades-title">Sobre les dades</h2>
+        <p>Utilitzem el conjunt de dades <em>Hotel booking demand datasets</em>, que recull reserves de dos hotels de Portugal: un hotel urbà i un hotel vacacional. Cada fila representa una reserva i inclou informació com el mes d'arribada, la durada, la tarifa diària i si es va cancel·lar.</p>
+        <p>Per comparar els dotze mesos amb la mateixa cobertura, ens centrem en <strong>2016, l'únic any complet del conjunt</strong>. Analitzem <strong>36.370 reserves no cancel·lades</strong>, agrupades segons el mes previst d'arribada.</p>
+        <p>Els ingressos que apareixen en aquesta història són estimacions calculades a partir de les nits i la tarifa diària de cada reserva.</p>
+      </div>
+    </section>
+
+    <section class="story-section" id="reserves" aria-labelledby="reserves-title">
+      <div class="reading-column">
+        <h2 id="reserves-title">Les reserves i les nits segueixen el mateix calendari?</h2>
+        <p>L'hotel urbà registra més reserves no cancel·lades que el vacacional en tots els mesos de 2016. També acumula més nits reservades.</p>
+        <p>Però el mes amb més reserves no sempre coincideix amb el mes amb més nits. Al vacacional, el màxim de reserves arriba a l'octubre, mentre que el màxim de nits es registra a l'agost.</p>
+      </div>
+      <figure class="chart-figure">
+        <div class="flourish-embed" data-src="visualisation/31163050"
+             data-width="100%" aria-label="Reserves, durada i nits totals per mes">
+          <noscript>
+            <p>Cal activar JavaScript per veure el gràfic interactiu.
+              <a href="https://public.flourish.studio/visualisation/31163050/"
+                 target="_blank" rel="noopener noreferrer">Reserves, durada i nits totals per mes</a>
+            </p>
+          </noscript>
+        </div>
+      </figure>
+      <div class="reading-column after-chart">
+        <p>Una reserva de dues nits i una d'una setmana compten igual en el recompte, però aporten una quantitat de nits diferent. Per entendre aquest desajust entre reserves i nits, cal mirar quant dura cadascuna.</p>
+      </div>
+    </section>
+
+    <section class="story-section" id="durada" aria-labelledby="durada-title">
+      <div class="reading-column">
+        <h2 id="durada-title">Quant dura cada reserva?</h2>
+        <p>Al vacacional, la distribució de les durades canvia durant l'any. A l'estiu, les reserves es desplacen cap a estades més llargues: la durada mediana arriba a <strong>cinc nits al juny, al juliol i a l'agost</strong>.</p>
+        <p>A l'urbà, el canvi és menor. La durada mediana es manté entre dues i tres nits al llarg de l'any.</p>
+      </div>
+      <figure class="chart-figure">
+        <div class="flourish-embed" data-src="visualisation/31163180"
+             data-width="100%" aria-label="Distribució mensual de la durada de les reserves">
+          <noscript>
+            <p>Cal activar JavaScript per veure el gràfic interactiu.
+              <a href="https://public.flourish.studio/visualisation/31163180/"
+                 target="_blank" rel="noopener noreferrer">Distribució mensual de la durada de les reserves</a>
+            </p>
+          </noscript>
+        </div>
+      </figure>
+      <div class="reading-column after-chart">
+        <p>Les reserves més llargues del vacacional ajuden a entendre per què l'agost suma més nits que l'octubre, tot i tenir menys reserves. Però això encara no resol la comparació entre hotels: <strong>l'urbà continua acumulant més nits, també durant l'estiu</strong>.</p>
+        <p>Ens falta mirar quant es cobra per cadascuna d'aquestes nits.</p>
+      </div>
+    </section>
+
+    <section class="story-section" id="tarifes" aria-labelledby="tarifes-title">
+      <div class="reading-column">
+        <h2 id="tarifes-title">Quant es cobra per nit?</h2>
+        <p>Les tarifes també segueixen calendaris diferents. El gràfic mostra la mediana mensual de l'ADR, la tarifa diària registrada per a cada reserva.</p>
+        <p>Al vacacional, l'augment estival és molt marcat. La tarifa mediana passa dels <strong>43 € al gener als 193,50 € a l'agost</strong>. A l'urbà, la variació és més moderada: la mediana mensual es mou entre els 77 € i els 117 €.</p>
+      </div>
+      <figure class="chart-figure">
+        <div class="flourish-embed" data-src="visualisation/31163157"
+             data-width="100%" aria-label="Tarifa diària mediana per mes">
+          <noscript>
+            <p>Cal activar JavaScript per veure el gràfic interactiu.
+              <a href="https://public.flourish.studio/visualisation/31163157/"
+                 target="_blank" rel="noopener noreferrer">Tarifa diària mediana per mes</a>
+            </p>
+          </noscript>
+        </div>
+      </figure>
+      <div class="reading-column after-chart">
+        <p>A l'agost, la tarifa mediana del vacacional és de <strong>193,50 €</strong>, davant dels <strong>115 € de l'urbà</strong>. Per tant, les nits reservades no representen el mateix import en els dos hotels.</p>
+        <p>Ja tenim les tres peces: quantes reserves hi ha, quantes nits inclouen i quina tarifa tenen. Ara podem comprovar què passa quan calculem els ingressos estimats.</p>
+      </div>
+    </section>
+
+    <section class="story-section" id="ingressos" aria-labelledby="ingressos-title">
+      <div class="reading-column">
+        <h2 id="ingressos-title">Qui genera més ingressos?</h2>
+        <p>Per estimar els ingressos, multipliquem les nits per la tarifa diària de cada reserva i després sumem els imports.</p>
+        <p>A l'agost, el vacacional registra <strong>1.107 reserves</strong>, davant de les <strong>2.131 de l'urbà</strong>. Això representa el <strong>34,2 % de les reserves</strong> dels dos hotels. Tot i així, concentra el <strong>55,4 % dels ingressos estimats</strong>.</p>
+      </div>
+      <figure class="chart-figure">
+        <div class="flourish-embed" data-src="visualisation/31199384"
+             data-width="100%" aria-label="Pes de cada hotel en les reserves i en els ingressos estimats">
+          <noscript>
+            <p>Cal activar JavaScript per veure el gràfic interactiu.
+              <a href="https://public.flourish.studio/visualisation/31199384/"
+                 target="_blank" rel="noopener noreferrer">Pes de cada hotel en les reserves i en els ingressos estimats</a>
+            </p>
+          </noscript>
+        </div>
+      </figure>
+      <div class="reading-column after-chart">
+        <p>El creuament també apareix al juliol. Són els dos mesos en què el vacacional supera els ingressos estimats de l'urbà, malgrat registrar menys reserves.</p>
+        <p>Per veure què representen aquests percentatges en euros, podem consultar els imports mensuals.</p>
+      </div>
+      <figure class="chart-figure">
+        <div class="flourish-embed" data-src="visualisation/31196034"
+             data-width="100%" aria-label="Ingressos estimats mensuals en milers d’euros">
+          <noscript>
+            <p>Cal activar JavaScript per veure el gràfic interactiu.
+              <a href="https://public.flourish.studio/visualisation/31196034/"
+                 target="_blank" rel="noopener noreferrer">Ingressos estimats mensuals en milers d’euros</a>
+            </p>
+          </noscript>
+        </div>
+      </figure>
+      <div class="reading-column after-chart">
+        <p>A l'agost, els ingressos estimats del vacacional arriben a <strong>1.001.850 €</strong>, mentre que els de l'urbà són de <strong>807.475 €</strong>: una diferència d'uns <strong>194.375 €</strong>.</p>
+        <p>Aquest avantatge es concentra al juliol i a l'agost. En el conjunt de 2016, l'urbà acumula més ingressos estimats: <strong>6,86 milions d'euros</strong>, davant dels <strong>4,81 milions del vacacional</strong>.</p>
+      </div>
+    </section>
+
+    <section class="story-section" id="conclusio" aria-labelledby="conclusio-title">
+      <div class="reading-column">
+        <h2 id="conclusio-title">Què ens emportem?</h2>
+        <p><strong>Sí, menys reserves poden generar més ingressos estimats.</strong> És el que passa al vacacional durant el juliol i l'agost de 2016.</p>
+        <p>El recompte de reserves mostra una part de l'activitat. Quan hi afegim la durada i les tarifes, la comparació es completa: cada reserva pot representar un nombre de nits i un import diferents.</p>
+        <p>En aquests dos hotels, l'urbà manté un volum superior de reserves i nits durant tot l'any. El vacacional, en canvi, combina reserves més llargues i tarifes més elevades durant l'estiu, i arriba a superar-lo en ingressos estimats durant dos mesos.</p>
+        <p><strong>Per entendre l'activitat d'un hotel, comptar reserves és només el primer pas.</strong></p>
+      </div>
+    </section>
+
+    <section class="story-section" id="metode" aria-labelledby="metode-title">
+      <div class="reading-column">
+        <h2 id="metode-title">Font i nota de càlcul</h2>
+        <p>Font: <a href="https://www.sciencedirect.com/science/article/pii/S2352340918315191" target="_blank" rel="noopener noreferrer">Hotel booking demand datasets</a>.</p>
+        <p>Els ingressos s'estimen reserva per reserva, multiplicant el total de nits per l'ADR. La tarifa mediana dels gràfics serveix per comparar els preus; no s'utilitza per calcular els ingressos mensuals.</p>
+        <p>Totes les nits i l'import de cada reserva s'assignen al mes previst d'arribada, encara que l'estada continuï el mes següent. Els resultats descriuen aquests dos hotels el 2016 i representen ingressos estimats d'allotjament, no beneficis.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="reading-column">
+      <p>Font: <cite>Hotel booking demand datasets</cite> - Elaboració pròpia.</p>
+      <p>Dos hotels de Portugal - 2016 - Reserves no cancel·lades</p>
+    </div>
+  </footer>
+  <script>
+const links = [...document.querySelectorAll('nav a')];
+const sections = [...document.querySelectorAll('main section[id]')];
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      for (const link of links) {
+        if (link.hash === `#${entry.target.id}`) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+  }, {rootMargin:'-10% 0px -65% 0px',threshold:0});
+  sections.forEach(section => observer.observe(section));
+}
+  </script>
+  <script src="https://public.flourish.studio/resources/embed.js"></script>
+</body>
+</html>
